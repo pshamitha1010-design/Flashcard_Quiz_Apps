@@ -34,19 +34,11 @@ It helps users improve their knowledge through digital flashcards, practice ques
 
 ## 📂 Project Structure
 
-```text
 Flashcard-Quiz-App/
-│
 ├── index.html
 ├── style.css
 ├── script.js
-├── screenshots/
-│   ├── dashboard.png
-│   ├── flashcards.png
-│   ├── quiz.png
-│   └── progress.png
-│
-└── README.md
-```
+├── README.md
+└── demo/
+    └── flashlearn-demo.mp4
 
-## 📸 Screenshots
