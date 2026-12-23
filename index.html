@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashLearn | Smart Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">✦ FlashLearn</div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-section="dashboard">⌂ Dashboard</button>
+            <button class="nav-btn" data-section="flashcards">▣ Flashcards</button>
+            <button class="nav-btn" data-section="quiz">✎ Take Quiz</button>
+            <button class="nav-btn" data-section="progress">▥ My Progress</button>
+            <button class="nav-btn" data-section="manage">＋ My Cards</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">S</div>
+            <div>
+                <strong>My Learning</strong>
+                <small>Keep improving!</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p>Welcome back! Ready to learn something new?</p>
+            </div>
+            <div class="topbar-icon">✦</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section active">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-label">YOUR LEARNING SPACE</span>
+                    <h1>Learn something<br>new every day!</h1>
+                    <p>Build knowledge, one flashcard at a time.</p>
+                    <button class="banner-btn" onclick="navigateTo('flashcards')">
+                        Start Learning →
+                    </button>
+                </div>
+                <div class="banner-art">📚</div>
+            </div>
+
+            <h3 class="section-heading">Your Overview</h3>
+
+            <div class="stat-container">
+                <div class="stat-card">
+                    <div class="stat-icon purple">▣</div>
+                    <h3>Total Flashcards</h3>
+                    <p id="totalCards">0</p>
+                    <small>Cards in your collection</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <h3>Current Card</h3>
+                    <p id="currentCard">0</p>
+                    <small>Your learning position</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◈</div>
+                    <h3>Categories</h3>
+                    <p id="categoryCount">0</p>
+                    <small>Topics to explore</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Quick Actions</h3>
+                    <p>Choose how you want to learn today.</p>
+                    <div class="quick-actions">
+                        <button onclick="navigateTo('flashcards')">📖 Study Flashcards</button>
+                        <button onclick="navigateTo('quiz')">✏️ Take a Quiz</button>
+                        <button onclick="navigateTo('manage')">＋ Add New Card</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Learning Tip ✨</h3>
+                    <p>Try reviewing your flashcards regularly. Short, consistent study sessions can help strengthen your memory.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLASHCARDS -->
+        <section id="flashcards" class="page-section">
+
+            <div class="section-intro">
+                <h3>Study Flashcards</h3>
+                <p>Test your memory and discover new knowledge.</p>
+            </div>
+
+            <div class="controls">
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Vocabulary">Vocabulary</option>
+                    <option value="Grammar">Grammar</option>
+                    <option value="Programming">Programming</option>
+                    <option value="General Knowledge">General Knowledge</option>
+                </select>
+            </div>
+
+            <div id="flashcard" class="flashcard">
+                <span class="card-label">QUESTION</span>
+                <h2 id="question">Loading...</h2>
+                <p id="answer" style="display:none;"></p>
+                <button id="showAnswer">Show Answer</button>
+            </div>
+
+            <div class="flashcard-controls">
+                <button id="prevCard">← Previous</button>
+                <span id="cardPosition">0 / 0</span>
+                <button id="nextCard">Next →</button>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="page-section">
+            <div class="section-intro">
+                <h3>Knowledge Challenge</h3>
+                <p>Test what you've learned with a quick quiz.</p>
+            </div>
+
+            <div class="panel quiz-panel">
+                <div class="quiz-icon">🧠</div>
+                <h2>Ready to test yourself?</h2>
+                <p>Answer questions based on your flashcards and track your score.</p>
+                <button id="startQuiz" class="primary-btn">Start Quiz →</button>
+
+                <div id="quizArea" style="display:none;">
+                    <p id="quizQuestion"></p>
+                    <div id="quizOptions"></div>
+                    <p id="quizFeedback"></p>
+                    <button id="nextQuestion" class="primary-btn" style="display:none;">Next Question →</button>
+                    <h3 id="quizScore"></h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS -->
+        <section id="progress" class="page-section">
+            <div class="section-intro">
+                <h3>My Learning Progress</h3>
+                <p>Keep track of your learning journey.</p>
+            </div>
+
+            <div class="stat-container">
+                <div class="stat-card">
+                    <div class="stat-icon purple">▣</div>
+                    <h3>Flashcards Available</h3>
+                    <p id="progressCards">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">🏆</div>
+                    <h3>Quiz Score</h3>
+                    <p id="progressScore">0%</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Your Learning Journey</h3>
+                <p>Study more flashcards and complete quizzes to improve your knowledge.</p>
+            </div>
+        </section>
+
+        <!-- MANAGE CARDS -->
+        <section id="manage" class="page-section">
+            <div class="section-intro">
+                <h3>Manage Your Flashcards</h3>
+                <p>Create your own collection of learning cards.</p>
+            </div>
+
+            <div class="panel">
+                <h3 id="formTitle">Create a New Flashcard</h3>
+
+                <form id="flashcardForm">
+                    <input type="text" id="newQuestion" placeholder="Enter your question" required>
+                    <input type="text" id="newAnswer" placeholder="Enter the answer" required>
+
+                    <select id="newCategory" required>
+                        <option value="Vocabulary">Vocabulary</option>
+                        <option value="Grammar">Grammar</option>
+                        <option value="Programming">Programming</option>
+                        <option value="General Knowledge">General Knowledge</option>
+                    </select>
+
+                    <button type="submit" id="saveCard" class="primary-btn">＋ Add Flashcard</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Manage Existing Cards</h3>
+                <div class="controls">
+                    <button id="editCard">Edit Current Card</button>
+                    <button id="deleteCard">Delete Current Card</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 FlashLearn. Learn • Practice • Grow.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
